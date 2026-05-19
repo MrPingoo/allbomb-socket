@@ -1,0 +1,15 @@
+services:
+  socket-back:
+    build: .
+    container_name: altbomb-socket-back
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/var/www/app
+      - socket_vendor:/var/www/app/vendor
+    environment:
+      - APP_ENV=dev
+    restart: unless-stopped
+
+volumes:
+  socket_vendor:
