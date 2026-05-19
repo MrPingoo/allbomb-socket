@@ -13,6 +13,6 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 
 WORKDIR /var/www/app
 
-EXPOSE 8081
+EXPOSE 8080
 
 CMD ["tail", "-f", "/dev/null"]
