@@ -42,6 +42,16 @@ class WebsocketServerCommand extends Command
         ));
         $output->writeln('<comment>Press Ctrl+C to stop.</comment>');
 
+        $server = IoServer::factory(
+            new HttpServer(new WsServer($this->gameHandler)),
+            $port,
+            $host,
+        );
+
+        $this->gameHandler->setLoop($server->loop);
+
+        $server->run();
+
         return Command::SUCCESS;
     }
 }
